@@ -1,0 +1,113 @@
+<div class="container mx-auto px-4 py-8" data-controller="game" data-game-id="<%= @game.id %>">
+  <div class="mb-8">
+    <%= link_to "Back to Games", games_path, class: "text-blue-500 hover:text-blue-700" %>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <!-- Game Board -->
+    <div class="lg:col-span-2">
+      <div class="bg-white shadow rounded p-6">
+        <h1 class="font-bold text-3xl mb-4"><%= @game.category %></h1>
+
+        <div class="mb-6">
+          <p class="text-gray-600 mb-2">Status: <span class="font-semibold capitalize"><%= @game.status %></span></p>
+          <p class="text-gray-600 mb-2">Difficulty: <span class="font-semibold"><%= @game.difficulty.humanize %></span></p>
+          <p class="text-gray-600">Wrong Guesses: <span class="font-semibold"><%= @game.wrong_guesses_count %>/<%= @game.max_wrong_guesses %></span></p>
+        </div>
+
+        <!-- Word Progress -->
+        <div class="bg-gray-100 rounded p-6 mb-6 text-center">
+          <p class="text-sm text-gray-600 mb-2">Word Progress</p>
+          <p class="text-4xl font-bold tracking-widest" data-target="game.wordProgress"><%= @word_progress %></p>
+        </div>
+
+        <!-- Game Status Messages -->
+        <% if @game.finished? %>
+          <div class="bg-blue-100 border border-blue-400 text-blue-700 px-4 py-3 rounded mb-6">
+            <p class="font-bold">Game Over!</p>
+            <% if (word_letters = @game.word.downcase.split('')) && (guessed_letters = @guesses.pluck(:letter)) && (word_letters - guessed_letters).empty? %>
+              <p>Congratulations! You guessed the word: <strong><%= @game.word.upcase %></strong></p>
+            <% else %>
+              <p>Game Over! The word was: <strong><%= @game.word.upcase %></strong></p>
+            <% end %>
+          </div>
+        <% end %>
+
+        <!-- Guess Input -->
+        <% if @game.in_progress? && !@game.finished? %>
+          <div class="mb-6">
+            <div class="flex gap-2">
+              <input type="text"
+                     data-action="keypress->game#guess"
+                     data-target="game.letterInput"
+                     maxlength="1"
+                     placeholder="Enter a letter"
+                     class="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                     <%= 'disabled' if @game.finished? %>>
+              <button data-action="click->game#submitGuess"
+                      class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
+                      <%= 'disabled' if @game.finished? %>>Guess</button>
+            </div>
+          </div>
+        <% elsif @game.waiting? && @game.creator == current_user %>
+          <%= button_to "Start Game", start_game_path(@game), method: :post, class: "bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded" %>
+        <% end %>
+
+        <!-- Guessed Letters -->
+        <% if @guesses.any? %>
+          <div class="mb-6">
+            <p class="font-bold mb-2">Guessed Letters:</p>
+            <div class="flex flex-wrap gap-2">
+              <% @guesses.each do |guess| %>
+                <span class="bg-gray-200 rounded px-3 py-1"><%= guess.letter.upcase %></span>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <!-- Sidebar: Players & Chat -->
+    <div>
+      <!-- Players -->
+      <div class="bg-white shadow rounded p-6 mb-6">
+        <h2 class="font-bold text-lg mb-4">Players (<%= @participants.count %>)</h2>
+        <div class="space-y-2">
+          <% @participants.each do |participant| %>
+            <div class="flex items-center justify-between p-2 bg-gray-50 rounded">
+              <span><%= participant.user.email %></span>
+              <% if participant.is_guesser %>
+                <span class="text-xs bg-blue-200 text-blue-800 px-2 py-1 rounded">Guesser</span>
+              <% else %>
+                <span class="text-xs bg-green-200 text-green-800 px-2 py-1 rounded">Creator</span>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- Chat -->
+      <div class="bg-white shadow rounded p-6">
+        <h2 class="font-bold text-lg mb-4">Chat</h2>
+        <div class="bg-gray-50 rounded p-4 h-64 overflow-y-auto mb-4" data-target="game.chatMessages">
+          <% @messages.each do |message| %>
+            <div class="mb-2 text-sm">
+              <span class="font-semibold"><%= message.user.email %>:</span>
+              <span><%= message.content %></span>
+            </div>
+          <% end %>
+        </div>
+        <form data-action="submit->game#sendMessage" class="flex gap-2">
+          <input type="text"
+                 name="message"
+                 placeholder="Type a message..."
+                 class="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                 <%= 'disabled' if !@game.in_progress? && !@game.waiting? %>>
+          <button type="submit"
+                  class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded"
+                  <%= 'disabled' if !@game.in_progress? && !@game.waiting? %>>Send</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

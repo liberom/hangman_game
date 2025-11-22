@@ -1,0 +1,43 @@
+<div class="container mx-auto px-4 py-8">
+  <h1 class="font-bold text-4xl mb-8">Create New Game</h1>
+
+  <div class="max-w-md mx-auto bg-white shadow rounded p-6">
+    <%= form_with(model: @game, local: true) do |form| %>
+      <% if @game.errors.any? %>
+        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+          <h2 class="font-bold"><%= pluralize(@game.errors.count, "error") %> prohibited this game:</h2>
+          <ul>
+            <% @game.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="mb-4">
+        <%= form.label :category, "Category" %>
+        <%= form.text_field :category, class: "w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+      </div>
+
+      <div class="mb-4">
+        <%= form.label :word, "Secret Word" %>
+        <%= form.text_field :word, class: "w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+      </div>
+
+      <div class="mb-4">
+        <%= form.label :difficulty, "Difficulty" %>
+        <%= form.select :difficulty, ['easy', 'medium', 'hard'], {}, class: "w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+      </div>
+
+      <div class="mb-4">
+        <%= form.label :max_wrong_guesses, "Max Wrong Guesses" %>
+        <%= form.number_field :max_wrong_guesses, value: 6, class: "w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+      </div>
+
+      <div class="flex gap-2">
+        <%= form.submit "Create Game", class: "flex-1 bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded" %>
+        <%= link_to "Cancel", games_path, class: "flex-1 text-center bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded" %>
+      </div>
+    <% end %>
+  </div>
+</div>

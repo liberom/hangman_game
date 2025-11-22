@@ -15,6 +15,11 @@
           <p class="text-gray-600">Wrong Guesses: <span class="font-semibold"><%= @game.wrong_guesses_count %>/<%= @game.max_wrong_guesses %></span></p>
         </div>
 
+        <!-- Hangman Drawing -->
+        <div class="mb-6 bg-gray-50 rounded p-6 font-mono text-sm overflow-x-auto">
+          <pre><%= hangman_drawing(@game.wrong_guesses_count).strip %></pre>
+        </div>
+
         <!-- Word Progress -->
         <div class="bg-gray-100 rounded p-6 mb-6 text-center">
           <p class="text-sm text-gray-600 mb-2">Word Progress</p>
@@ -58,13 +63,14 @@
           <%= button_to "Start Game", start_game_path(@game), method: :post, class: "bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded" %>
         <% end %>
 
-        <!-- Guessed Letters -->
+        <!-- Letters Tried -->
         <% if @guesses.any? %>
           <div class="mb-6">
-            <p class="font-bold mb-2">Guessed Letters:</p>
+            <p class="font-bold mb-2">Letters Tried:</p>
             <div class="flex flex-wrap gap-2">
               <% @guesses.each do |guess| %>
-                <span class="bg-gray-200 rounded px-3 py-1"><%= guess.letter.upcase %></span>
+                <% is_correct = @game.word.downcase.include?(guess.letter) %>
+                <span class="<%= is_correct ? 'bg-green-200 text-green-800' : 'bg-red-200 text-red-800' %> rounded px-3 py-1 font-semibold"><%= guess.letter.upcase %></span>
               <% end %>
             </div>
           </div>

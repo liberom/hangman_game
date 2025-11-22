@@ -1,7 +1,15 @@
 class GameRoomChannel < ApplicationCable::Channel
   def subscribed
-    game = Game.find(params[:game_id])
-    stream_for game
+    begin
+      game = Game.find(params[:game_id])
+      Rails.logger.info("GameRoomChannel subscribed - game_id: #{game.id}, user: #{current_user.email}")
+      stream_for game
+      Rails.logger.info("GameRoomChannel streaming established for game #{game.id}")
+    rescue => e
+      Rails.logger.error("GameRoomChannel subscription error: #{e.message}")
+      Rails.logger.error(e.backtrace.join("\n"))
+      reject_subscription
+    end
   end
 
   def unsubscribed
@@ -51,6 +59,9 @@ class GameRoomChannel < ApplicationCable::Channel
     word = game.word
     guesses = game.guesses.pluck(:letter)
     wrong_count = guesses.count { |g| !word.downcase.include?(g) }
+
+    # Update the game's wrong_guesses_count
+    game.update(wrong_guesses_count: wrong_count)
 
     if wrong_count >= game.max_wrong_guesses
       game.update(status: :finished)

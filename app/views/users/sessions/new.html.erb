@@ -1,46 +1,70 @@
-<div class="auth-container">
-  <div class="auth-card">
-    <div class="auth-header">
-      <h1>Ready to Play?</h1>
-      <p class="auth-subtitle">Log in to start guessing and challenge your friends</p>
+<div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center px-4 py-12">
+  <div class="w-full max-w-md">
+    <!-- Game Title -->
+    <div class="text-center mb-8">
+      <h1 class="text-4xl font-bold text-gray-800 mb-2">🎮 Hangman Game</h1>
+      <p class="text-gray-600">Test your word knowledge</p>
     </div>
 
-    <%= simple_form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
-      <div class="form-inputs">
-        <%= f.input :email,
-                    required: false,
-                    autofocus: true,
-                    input_html: {
-                      autocomplete: "email",
-                      inputmode: "email",
-                      class: "form-control",
-                      placeholder: "your@email.com"
-                    } %>
-        <%= f.input :password,
-                    required: false,
-                    input_html: {
-                      autocomplete: "current-password",
-                      class: "form-control",
-                      placeholder: "Enter your password"
-                    } %>
-        <%= f.input :remember_me,
-                    as: :boolean,
-                    label: "Keep me signed in 🎯",
-                    wrapper_html: { class: "form-remember" } if devise_mapping.rememberable? %>
-      </div>
+    <!-- Login Card -->
+    <div class="bg-white rounded-lg shadow-xl p-8">
+      <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Sign In</h2>
 
-      <div class="form-actions">
-        <%= f.button :submit, "Start Playing", class: "btn btn-primary btn-game" %>
-      </div>
-    <% end %>
+      <form action="<%= session_path(resource_name) %>" method="POST">
+        <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
 
-    <div class="auth-links">
-      <p>Don't have an account?
-        <%= link_to "Sign up here", new_registration_path(resource_name), class: "auth-link-primary" %>
-      </p>
-      <p class="auth-link-secondary">
-        <%= link_to "Forgot your password?", new_password_path(resource_name) %>
-      </p>
+        <div class="space-y-5 mb-6">
+          <!-- Email -->
+          <div>
+            <label for="user_email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+            <input type="email" id="user_email" name="user[email]" required autofocus autocomplete="email"
+                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+                   placeholder="you@example.com">
+          </div>
+
+          <!-- Password -->
+          <div>
+            <label for="user_password" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+            <input type="password" id="user_password" name="user[password]" required autocomplete="current-password"
+                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+                   placeholder="••••••••">
+          </div>
+
+          <% if devise_mapping.rememberable? %>
+            <!-- Remember Me -->
+            <div class="flex items-center">
+              <input type="checkbox" id="user_remember_me" name="user[remember_me]" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+              <label for="user_remember_me" class="ml-2 block text-sm text-gray-700">Remember me</label>
+            </div>
+          <% end %>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-bold py-2 px-4 rounded-lg transition duration-200 ease-in-out transform hover:scale-105 mb-6">
+          Sign In
+        </button>
+      </form>
+
+      <!-- Links -->
+      <div class="space-y-3 text-center text-sm">
+        <% if devise_mapping.registerable? %>
+          <p class="text-gray-600">
+            Don't have an account?
+            <%= link_to "Sign Up", new_registration_path(resource_name), class: "text-blue-600 hover:text-blue-800 font-semibold" %>
+          </p>
+        <% end %>
+
+        <% if devise_mapping.recoverable? %>
+          <p>
+            <%= link_to "Forgot your password?", new_password_path(resource_name), class: "text-blue-600 hover:text-blue-800 font-semibold" %>
+          </p>
+        <% end %>
+      </div>
     </div>
+
+    <!-- Footer -->
+    <p class="text-center text-gray-600 text-sm mt-8">
+      Ready to play? Log in and challenge yourself!
+    </p>
   </div>
 </div>

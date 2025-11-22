@@ -53,9 +53,12 @@ class GamesController < ApplicationController
       return
     end
 
-    if @game.game_participants.where(is_guesser: true).count < 1
-      redirect_to @game, alert: 'At least one player must join before starting'
-      return
+    # Check if there are any guessers, or allow single-player mode (creator as both creator and guesser)
+    guesser_count = @game.game_participants.where(is_guesser: true).count
+
+    if guesser_count < 1
+      # Auto-add current user (creator) as a guesser for single-player testing
+      GameParticipant.create(game: @game, user: current_user, is_guesser: true)
     end
 
     @game.update(status: :in_progress)

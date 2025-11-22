@@ -1,15 +1,15 @@
-<nav class="navbar navbar-expand-sm navbar-light navbar-lewagon">
-  <div class="container-fluid">
+<nav class="navbar navbar-expand-sm navbar-light navbar-lewagon" style="display: flex; justify-content: space-between; align-items: center;">
+  <div class="navbar-brand">
     <%= link_to root_path, class: "navbar-brand" do %>
       <span class="fw-bold text-dark">🎮 Hangman Game</span>
     <% end %>
+  </div>
 
-    <div class="ms-auto">
-      <% if user_signed_in? %>
-        <%= link_to "Sign Out", destroy_user_session_path, data: {turbo_method: :delete}, class: "btn btn-sm btn-danger" %>
-      <% else %>
-        <%= link_to "Sign In", new_user_session_path, class: "btn btn-sm btn-primary" %>
-      <% end %>
-    </div>
+  <div style="display: flex; gap: 10px; align-items: center;">
+    <% if user_signed_in? %>
+      <%= link_to "Sign Out", destroy_user_session_path, data: {turbo_method: :delete}, class: "btn btn-sm btn-danger", style: "white-space: nowrap;" %>
+    <% else %>
+      <%= link_to "Sign In", new_user_session_path, class: "btn btn-sm btn-primary", style: "white-space: nowrap;" %>
+    <% end %>
   </div>
 </nav>

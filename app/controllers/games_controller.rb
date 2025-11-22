@@ -70,7 +70,7 @@ class GamesController < ApplicationController
     if message.save
       render json: { success: true }
     else
-      render json: { success: false, errors: message.errors.full_messages }, status: :unprocessable_entity
+      render json: { success: false, errors: message.errors.full_messages }, status: :unprocessable_content
     end
   end
 

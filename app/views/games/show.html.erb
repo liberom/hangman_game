@@ -1,11 +1,6 @@
 <div class="container mx-auto px-4 py-8" data-controller="game" data-game-id="<%= @game.id %>">
-  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;">
-    <div>
-      <%= link_to "Back to Games", games_path, class: "text-blue-500 hover:text-blue-700" %>
-    </div>
-    <div>
-      <%= button_to "Sign Out", destroy_user_session_path, method: :delete, local: true, class: "bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded" %>
-    </div>
+  <div class="mb-8">
+    <%= link_to "Back to Games", games_path, class: "text-blue-500 hover:text-blue-700" %>
   </div>
 
   <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -99,24 +94,30 @@
       <!-- Chat -->
       <div class="bg-white shadow rounded p-6">
         <h2 class="font-bold text-lg mb-4">Chat</h2>
-        <div class="bg-gray-50 rounded p-4 h-64 overflow-y-auto mb-4" data-target="game.chatMessages">
-          <% @messages.each do |message| %>
-            <div class="mb-2 text-sm">
-              <span class="font-semibold"><%= message.user.email %>:</span>
-              <span><%= message.content %></span>
-            </div>
-          <% end %>
-        </div>
-        <form data-action="submit->game#sendMessage" class="flex gap-2">
-          <input type="text"
-                 name="message"
-                 placeholder="Type a message..."
-                 class="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                 <%= 'disabled' if !@game.in_progress? && !@game.waiting? %>>
-          <button type="submit"
-                  class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded"
-                  <%= 'disabled' if !@game.in_progress? && !@game.waiting? %>>Send</button>
-        </form>
+        <% if @participants.count == 1 %>
+          <div class="bg-yellow-100 border border-yellow-400 text-yellow-700 px-4 py-3 rounded mb-4">
+            <p class="text-sm">Chat is disabled in single-player mode. Invite another player to chat!</p>
+          </div>
+        <% else %>
+          <div class="bg-gray-50 rounded p-4 h-64 overflow-y-auto mb-4" data-target="game.chatMessages">
+            <% @messages.each do |message| %>
+              <div class="mb-2 text-sm">
+                <span class="font-semibold"><%= message.user.email %>:</span>
+                <span><%= message.content %></span>
+              </div>
+            <% end %>
+          </div>
+          <form data-action="submit->game#sendMessage" class="flex gap-2">
+            <input type="text"
+                   name="message"
+                   placeholder="Type a message..."
+                   class="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                   <%= 'disabled' if !@game.in_progress? && !@game.waiting? %>>
+            <button type="submit"
+                    class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded"
+                    <%= 'disabled' if !@game.in_progress? && !@game.waiting? %>>Send</button>
+          </form>
+        <% end %>
       </div>
     </div>
   </div>

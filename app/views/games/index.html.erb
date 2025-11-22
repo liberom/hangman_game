@@ -1,10 +1,7 @@
 <div class="container mx-auto px-4 py-8">
-  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;">
-    <h1 class="font-bold text-4xl">Hangman Game</h1>
-    <div style="display: flex; gap: 16px;">
-      <%= link_to "Create New Game", new_game_path, class: "bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded" %>
-      <%= button_to "Sign Out", destroy_user_session_path, method: :delete, local: true, class: "bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded" %>
-    </div>
+  <div class="mb-8">
+    <h1 class="font-bold text-4xl mb-4">Hangman Game</h1>
+    <%= link_to "Create New Game", new_game_path, class: "bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded" %>
   </div>
 
   <% if @created_games.any? %>

@@ -101,8 +101,7 @@ export default class extends Controller {
     }
 
     if (!this.subscription) {
-      alert('Error: Not connected to game. Please refresh the page.')
-      console.error('No subscription available')
+      console.error('No subscription available - game may not be in progress')
       return
     }
 

@@ -1,6 +1,6 @@
-<div class="d-flex justify-content-center align-items-center min-vh-100">
-  <div class="card shadow-lg p-5" style="width: 100%; max-width: 450px;">
-    <h2 class="text-center mb-4">Log in</h2>
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>Log in</h2>
 
     <%= simple_form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
       <div class="form-inputs">
@@ -14,12 +14,12 @@
         <%= f.input :remember_me, as: :boolean if devise_mapping.rememberable? %>
       </div>
 
-      <div class="form-actions d-grid">
-        <%= f.button :submit, "Log in", class: "btn btn-primary btn-lg" %>
+      <div class="form-actions">
+        <%= f.button :submit, "Log in", class: "btn btn-primary" %>
       </div>
     <% end %>
 
-    <div class="text-center mt-4">
+    <div class="auth-links">
       <%= render "users/shared/links" %>
     </div>
   </div>

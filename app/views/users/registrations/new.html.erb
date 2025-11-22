@@ -1,31 +1,49 @@
 <div class="auth-container">
   <div class="auth-card">
-    <h2>Sign up</h2>
+    <div class="auth-header">
+      <h1>Join the Game</h1>
+      <p class="auth-subtitle">Create an account to play with friends</p>
+    </div>
 
     <%= simple_form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
-      <%= f.error_notification %>
+      <%= f.error_notification message: "Oops! Something went wrong. Please check your details." %>
 
       <div class="form-inputs">
         <%= f.input :email,
                     required: true,
                     autofocus: true,
-                    input_html: { autocomplete: "email", class: "form-control" }%>
+                    input_html: {
+                      autocomplete: "email",
+                      inputmode: "email",
+                      class: "form-control",
+                      placeholder: "your@email.com"
+                    } %>
         <%= f.input :password,
                     required: true,
                     hint: ("#{@minimum_password_length} characters minimum" if @minimum_password_length),
-                    input_html: { autocomplete: "new-password", class: "form-control" } %>
+                    input_html: {
+                      autocomplete: "new-password",
+                      class: "form-control",
+                      placeholder: "Create a password"
+                    } %>
         <%= f.input :password_confirmation,
                     required: true,
-                    input_html: { autocomplete: "new-password", class: "form-control" } %>
+                    input_html: {
+                      autocomplete: "new-password",
+                      class: "form-control",
+                      placeholder: "Confirm password"
+                    } %>
       </div>
 
       <div class="form-actions">
-        <%= f.button :submit, "Sign up", class: "btn btn-primary" %>
+        <%= f.button :submit, "Create Account", class: "btn btn-primary btn-game" %>
       </div>
     <% end %>
 
     <div class="auth-links">
-      <%= render "users/shared/links" %>
+      <p>Already playing?
+        <%= link_to "Log in here", new_session_path(resource_name), class: "auth-link-primary" %>
+      </p>
     </div>
   </div>
 </div>

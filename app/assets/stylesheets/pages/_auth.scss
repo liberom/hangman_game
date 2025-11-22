@@ -1,3 +1,4 @@
+// Auth page styling with game personality
 .auth-container {
   display: flex;
   justify-content: center;
@@ -6,54 +7,318 @@
   padding: 20px;
   margin: 0 auto;
   width: 100%;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8eef7 100%);
+  position: relative;
+
+  // Subtle animated background pattern
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(30, 221, 136, 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(13, 110, 253, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+  }
 }
 
 .auth-card {
   width: 100%;
   max-width: 450px;
   background: white;
-  border-radius: 8px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  padding: 48px;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  // Hover effect on card
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  }
 }
 
-.auth-card h2 {
-  margin-bottom: 30px;
+.auth-header {
   text-align: center;
-  font-weight: 600;
-  color: #333;
+  margin-bottom: 32px;
+}
+
+.auth-card h1 {
+  margin: 0 0 12px 0;
+  font-size: 28px;
+  font-weight: 700;
+  background: linear-gradient(135deg, $blue 0%, $green 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+}
+
+.auth-subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: #666;
+  font-weight: 400;
+  line-height: 1.5;
 }
 
 .auth-card .form-inputs {
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 }
 
 .auth-card .form-group {
-  margin-bottom: 16px;
+  margin-bottom: 18px;
+  position: relative;
+
+  &:last-child {
+    margin-bottom: 16px;
+  }
+
+  label {
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+}
+
+// Remember me checkbox styling
+.form-remember {
+  margin-top: 16px;
+  margin-bottom: 0;
+
+  .form-check-input {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:checked {
+      background-color: $green;
+      border-color: $green;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $blue;
+      outline-offset: 2px;
+    }
+  }
+
+  .form-check-label {
+    margin-left: 8px;
+    cursor: pointer;
+    color: #555;
+    font-weight: 400;
+  }
+}
+
+// Form control styling
+.auth-card .form-control {
+  min-height: 44px;
+  font-size: 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 10px 14px;
+  transition: all 0.2s ease;
+  background-color: #f9f9f9;
+
+  &:hover {
+    border-color: #c0c0c0;
+    background-color: white;
+  }
+
+  &:focus {
+    background-color: white;
+    border-color: $blue;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $blue;
+    outline-offset: 2px;
+  }
+
+  &::placeholder {
+    color: #999;
+  }
 }
 
 .auth-card .form-actions {
-  margin-bottom: 20px;
+  margin-bottom: 24px;
+  margin-top: 28px;
 }
 
-.auth-card .form-actions button {
+// Game-themed button
+.btn-game {
   width: 100%;
-  padding: 10px 20px;
-  font-weight: 500;
+  padding: 12px 24px !important;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  background: linear-gradient(135deg, $blue 0%, #0056cc 100%) !important;
+  color: white;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.25);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    transition: left 0.3s ease;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(13, 110, 253, 0.35);
+
+    &::before {
+      left: 100%;
+    }
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(13, 110, 253, 0.25);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $blue;
+    outline-offset: 2px;
+  }
 }
 
 .auth-links {
   text-align: center;
-  margin-top: 20px;
+  margin-top: 24px;
   font-size: 14px;
+
+  p {
+    margin: 10px 0;
+    color: #666;
+
+    &.auth-link-secondary {
+      margin-top: 16px;
+    }
+  }
 }
 
-.auth-links a {
-  color: #0066cc;
+.auth-link-primary {
+  color: $blue;
   text-decoration: none;
-  margin: 0 5px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+
+  &:hover {
+    color: darken($blue, 10%);
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $blue;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
 }
 
-.auth-links a:hover {
-  text-decoration: underline;
+.auth-link-secondary {
+  a {
+    color: #888;
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: #555;
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $blue;
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+  }
+}
+
+// Error message styling
+.auth-card .errorNotification {
+  background-color: #fff5f5;
+  border: 1px solid #feb2b2;
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  color: #c53030;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+// Mobile responsive adjustments
+@media (max-width: 576px) {
+  .auth-card {
+    padding: 32px 20px;
+    border-radius: 16px;
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+  }
+
+  .auth-subtitle {
+    font-size: 13px;
+  }
+
+  .auth-card .form-control {
+    font-size: 16px; // Prevents iOS zoom on focus
+    min-height: 44px;
+  }
+
+  .auth-links {
+    p {
+      margin: 8px 0;
+      font-size: 13px;
+    }
+  }
+
+  .btn-game {
+    padding: 11px 20px !important;
+    font-size: 15px;
+  }
+}
+
+// High contrast mode support
+@media (prefers-contrast: more) {
+  .auth-card {
+    border: 2px solid #333;
+  }
+
+  .auth-card .form-control {
+    border: 2px solid #333;
+  }
+}
+
+// Reduced motion support
+@media (prefers-reduced-motion: reduce) {
+  .auth-card,
+  .btn-game,
+  .auth-card .form-control {
+    transition: none;
+  }
 }

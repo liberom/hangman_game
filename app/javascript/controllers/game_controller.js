@@ -100,6 +100,13 @@ export default class extends Controller {
       return
     }
 
+    if (!this.subscription) {
+      alert('Error: Not connected to game. Please refresh the page.')
+      console.error('No subscription available')
+      return
+    }
+
+    console.log('Sending guess:', letter)
     this.subscription.send({ action: "guess", letter: letter })
     this.letterInputTarget.value = ''
   }

@@ -1,6 +1,7 @@
 // Auth page styling with game personality
-.auth-container {
+body .auth-container {
   display: flex;
+  justify-content: center;
   align-items: center;
   min-height: calc(100vh - 56px); // Account for navbar height
   padding: 20px;
@@ -25,7 +26,6 @@
 }
 
 .auth-card {
-  margin: 0 auto;
   width: 100%;
   max-width: 450px;
   background: white;

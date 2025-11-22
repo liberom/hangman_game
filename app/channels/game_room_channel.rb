@@ -9,15 +9,31 @@ class GameRoomChannel < ApplicationCable::Channel
   end
 
   def guess(data)
-    game = Game.find(params[:game_id])
-    user = current_user
+    begin
+      game = Game.find(params[:game_id])
+      user = current_user
 
-    guess = Guess.new(game: game, user: user, letter: data['letter'].downcase)
-    if guess.save
-      broadcast_guess(game, guess)
-      check_game_state(game)
-    else
-      broadcast_error(game, guess.errors.full_messages)
+      Rails.logger.info("Guess received: letter=#{data['letter']}, game_id=#{game.id}, user=#{user.email}")
+
+      # Check if letter already guessed
+      if game.guesses.exists?(letter: data['letter'].downcase)
+        broadcast_error(game, ["That letter has already been guessed"])
+        return
+      end
+
+      guess = Guess.new(game: game, user: user, letter: data['letter'].downcase)
+      if guess.save
+        Rails.logger.info("Guess saved successfully: #{guess.letter}")
+        broadcast_guess(game, guess)
+        check_game_state(game)
+      else
+        Rails.logger.error("Guess save failed: #{guess.errors.full_messages}")
+        broadcast_error(game, guess.errors.full_messages)
+      end
+    rescue => e
+      Rails.logger.error("Error in guess: #{e.message}")
+      Rails.logger.error(e.backtrace.join("\n"))
+      broadcast_error(game, ["An error occurred while processing your guess"])
     end
   end
 

@@ -5,7 +5,7 @@ gem "rails", "~> 7.2.3"
 # The original asset pipeline for Rails [https://github.com/rails/sprockets-rails]
 gem "sprockets-rails"
 # Use sqlite3 as the database for Active Record (development and test)
-gem "sqlite3", "~> 1.4"
+gem "sqlite3", "~> 2.8"
 # Use postgresql as the database for Active Record (production)
 gem "pg", "~> 1.1", group: :production
 # Use the Puma web server [https://github.com/puma/puma]
